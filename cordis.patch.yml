@@ -1,0 +1,9 @@
+# dsh-session-window bundle patch: mount the session-window plugin.
+#
+# Applied when this bundle appears in a profile's dsh.profile.bundles list.
+# The host half is a no-op placeholder that exists only so the loader has a
+# row to mount; all behaviour lives in the client half (./client), which the
+# client-modules subsystem serves to the browser.
+- insert:
+    - id: dsh-session-window
+      name: dsh-session-window

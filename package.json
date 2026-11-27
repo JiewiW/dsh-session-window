@@ -1,0 +1,54 @@
+{
+  "name": "dsh-session-window",
+  "version": "0.1.0",
+  "description": "长会话常驻事件窗口预算：按可渲染字节裁剪最老的一段，避免 DSH 常开时 DOM 无限增长。Caps the resident session event window by renderable bytes.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "session",
+    "window",
+    "performance"
+  ],
+  "license": "MIT",
+  "author": "JiewiW",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JiewiW/dsh-session-window.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JiewiW/dsh-session-window/issues"
+  },
+  "homepage": "https://github.com/JiewiW/dsh-session-window#readme",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}
