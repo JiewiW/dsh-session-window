@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-window",
-  "version": "0.1.0",
-  "description": "长会话常驻事件窗口预算：按可渲染字节裁剪最老的一段，避免 DSH 常开时 DOM 无限增长。Caps the resident session event window by renderable bytes.",
+  "version": "0.2.1",
+  "description": "长会话常驻事件窗口预算 + 总结识别与首行对齐：按可渲染字节裁剪旧事件，精确识别每轮总结，流式答案首行触顶钉住。Caps the resident session event window, detects turn summaries and pins the streaming answer's first line.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -25,7 +25,9 @@
     "dsh-plugins",
     "session",
     "window",
-    "performance"
+    "performance",
+    "scroll",
+    "summary"
   ],
   "license": "MIT",
   "author": "JiewiW",

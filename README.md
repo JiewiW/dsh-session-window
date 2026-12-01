@@ -80,6 +80,11 @@ curl http://127.0.0.1:3080/plugins/session-window/info
     targetRatio: 0.7       # 裁剪目标：丢到预算的这个比例以下
     minKept: 2             # 裁剪后至少保留的条目数
     minFreeRatio: 0.15     # turn 对齐后至少释放预算的这个比例才动手
+    summaryDetect:         # 总结识别器（事件层）
+      enabled: true        # 精确识别每轮总结消息，统计见浏览器 console
+    summaryPin:            # 首行对齐滚动器（DOM 层）
+      enabled: true        # 流式答案首行触顶钉住，turn 结束不回底
+      topGap: 24           # 首行距顶留白 px
 ```
 
 | 字段 | 默认 | 说明 |
@@ -89,6 +94,20 @@ curl http://127.0.0.1:3080/plugins/session-window/info
 | `minKept` | `2` | 裁剪后最少保留条目数，不足则放弃本次裁剪 |
 | `minFreeRatio` | `0.15` | turn 对齐后释放量低于此比例就跳过，避免无效裁剪抖动 |
 | `enabled` | `true` | 设为 `false` 完全不接管窗口 |
+| `summaryDetect.enabled` | `true` | 总结识别：三条件（stopReason=stop + 无 tool-call + turn/end completed）精确识别每轮最终总结；`console.info` 输出锚点统计 |
+| `summaryPin.enabled` | `true` | 首行对齐：turn 结束且确认总结后，把总结首行滚到距顶 `topGap`；用户主动滚动（wheel/touchstart/滚动区 pointerdown）让出控制 |
+| `summaryPin.topGap` | `24` | 首行钉顶时距 scroller 顶端的留白像素 |
+
+### 为什么需要「总结下方留白」（v0.2.1）
+
+总结是会话最后一块内容，它下面的空间不够把首行推到顶部：要把首行推到距顶 24px，
+需要总结**本身高度 ≥ 视口高 − 24**（1080p 下约 805px），而常见总结只有 24~240px。
+此时 `scrollTop` 已是最大值，再怎么写也差几百像素——这是 v0.2.0「钉不住」的真实根因
+（节点选择、位置计算都是对的）。
+
+v0.2.1 起钉住期间给总结座位补 `padding-bottom`（CSS 变量 `--dsh-sw-pin-spacer`，
+不插入 DOM 节点），窗口结束后**保留**，直到下一轮消息进入 / 用户滚动 / 切换会话才移除。
+副作用：钉住后总结下方会有一段空白，这是刻意的。
 
 ## 行为细节
 
