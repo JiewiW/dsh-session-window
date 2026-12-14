@@ -151,17 +151,17 @@ const plugin = modules.get('dsh-session-window');
 const { normalizeConfig, createSummaryPinner } = plugin.__internal;
 
 // ── 1. 配置归一 ──────────────────────────────────────────────────────────
-check('默认 alignMode=glyph，visualGap=8', () => {
+check('默认 alignMode=glyph，visualGap=24', () => {
   const cfg = normalizeConfig({});
   assert.strictEqual(cfg.summaryPin.alignMode, 'glyph');
-  assert.strictEqual(cfg.summaryPin.visualGap, 8);
+  assert.strictEqual(cfg.summaryPin.visualGap, 24);
   assert.strictEqual(cfg.summaryPin.topGap, 24);
 });
 
 check('非法 alignMode/visualGap 回落默认', () => {
   const cfg = normalizeConfig({ summaryPin: { alignMode: 'bogus', visualGap: -5, topGap: -3 } });
   assert.strictEqual(cfg.summaryPin.alignMode, 'glyph');
-  assert.strictEqual(cfg.summaryPin.visualGap, 8);
+  assert.strictEqual(cfg.summaryPin.visualGap, 24);
   assert.strictEqual(cfg.summaryPin.topGap, 24);
 });
 

@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 const assert = require('node:assert');
 
 const UPSTREAM = process.argv[2]
-  ?? 'D:/dsh/node_modules/.pnpm/@deepseek-ai+dsh-api-sessio_8b5cab01216bab57a2e5c6831211ed40/node_modules/@deepseek-ai/dsh-api-session-controller/lib/client.js.dsh-orig';
+  ?? 'D:/dsh/node_modules/.pnpm/@deepseek-ai+dsh-api-sessio_095ebba8f812b3c911157f345dc4aeca/node_modules/@deepseek-ai/dsh-api-session-controller/lib/client.js';
 
 if (!existsSync(UPSTREAM)) {
   console.error('找不到上游 client.js：' + UPSTREAM);

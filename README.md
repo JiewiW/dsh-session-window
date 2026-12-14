@@ -86,7 +86,7 @@ curl http://127.0.0.1:3080/plugins/session-window/info
       enabled: true        # 流式答案首行触顶钉住，turn 结束不回底
       topGap: 24           # legacy 模式下的距顶留白；glyph 模式下仅用于 spacer
       alignMode: glyph     # glyph=按首字形顶对齐（默认）；legacy=按行盒顶对齐
-      visualGap: 8         # glyph 模式下首字形顶距顶留白 px（与字号解耦）
+      visualGap: 24        # glyph 模式下首字形顶距顶留白 px（与字号解耦）
 ```
 
 | 字段 | 默认 | 说明 |
@@ -100,7 +100,7 @@ curl http://127.0.0.1:3080/plugins/session-window/info
 | `summaryPin.enabled` | `true` | 首行对齐：turn 结束且确认总结后，把总结首行钉到顶部；用户主动滚动（wheel/touchstart/滚动区 pointerdown）让出控制 |
 | `summaryPin.topGap` | `24` | `legacy` 模式首行距顶留白；`glyph` 模式下仅作 spacer 计算基准 |
 | `summaryPin.alignMode` | `glyph` | `glyph`（默认）：用 `Range` 量首个字形实际顶边对齐，随 DSH 会话字号/行高自动变化，消除半行距导致的“歪/露出上一行”；`legacy`：旧行为，按首行父元素行盒顶对齐 |
-| `summaryPin.visualGap` | `8` | `glyph` 模式下首字形顶距 scroller 顶端的留白像素，与字号设置解耦 |
+| `summaryPin.visualGap` | `24` | `glyph` 模式下首字形顶距 scroller 顶端的留白像素，与字号设置解耦 |
 
 ### 为什么需要「总结下方留白」（v0.2.1）
 
@@ -119,7 +119,7 @@ v0.2.1 起钉住期间给总结座位补 `padding-bottom`（CSS 变量 `--dsh-sw
 且不同元素（`p` / `h2` / `strong`）、不同字号下差异明显，视觉上会“歪”或露出上一行一截。
 v0.2.2 默认 `alignMode: glyph`：用 `Range.setStart/setEnd` 框住第一个非空白字符，
 取其 `getBoundingClientRect().top`（字形顶）对齐——该值直接跟随 DSH「会话内容字号」设置，
-无需读取任何配置数字，字号变大/变小都能精确贴合。留白由 `visualGap`（默认 8px）控制。
+无需读取任何配置数字，字号变大/变小都能精确贴合。留白由 `visualGap`（默认 24px，v0.2.3 从 8 调回，视觉等同旧版、避免贴顶）控制。
 旧行为可用 `alignMode: legacy` 恢复。
 
 ## 行为细节

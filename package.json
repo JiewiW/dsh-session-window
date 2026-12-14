@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-window",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "长会话常驻事件窗口预算 + 总结识别与首行对齐：按可渲染字节裁剪旧事件，精确识别每轮总结，流式答案首行触顶钉住。Caps the resident session event window, detects turn summaries and pins the streaming answer's first line.",
   "type": "module",
   "main": "lib/index.js",
